@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L Hawi Dev — Islamic Apps</title>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- Open Graph -->
+<meta property="og:title" content="L Hawi Dev — Islamic Apps">
+<meta property="og:description" content="Minimalist Islamic apps for daily spiritual practice.">
+<meta property="og:image" content="https://lhawi.github.io/og-image.png">
+<meta property="og:url" content="https://lhawi.github.io">
+<meta name="theme-color" content="#cba6f7">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* === CATPPUCCIN MOCHA === */
+  :root {
+    --base:    #1e1e2e;
+    --mantle:  #181825;
+    --crust:   #11111b;
+    --surface0: #313244;
+    --surface1: #45475a;
+    --surface2: #585b70;
+    --overlay0: #6c7086;
+    --overlay1: #7f849c;
+    --overlay2: #9399b2;
+    --subtext0: #a6adc8;
+    --subtext1: #bac2de;
+    --text:    #cdd6f4;
+    --lavender: #b4befe;
+    --blue:    #89b4fa;
+    --sapphire:#74c7ec;
+    --sky:     #89dceb;
+    --teal:    #94e2d5;
+    --green:   #a6e3a1;
+    --yellow:  #f9e2af;
+    --peach:   #fab387;
+    --maroon:  #eba0ac;
+    --red:     #f38ba8;
+    --mauve:   #cba6f7;
+    --pink:    #f5c2e7;
+    --flamingo:#f2cdcd;
+    --rosewater:#f5e0dc;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--base);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* === NOISE TEXTURE OVERLAY === */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+  }
+
+  /* === GRADIENT MESH BG === */
+  .mesh-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 10%, rgba(203,166,247,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(137,180,250,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 50% 50%, rgba(148,226,213,0.04) 0%, transparent 70%),
+      var(--base);
+  }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(30,30,46,0.75);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(180,190,254,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--mauve);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--lavender);
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav ul a {
+    color: var(--subtext1);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--mauve); }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-title .accent {
+    color: var(--mauve);
+    font-style: italic;
+  }
+
+  .hero-arabic {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--overlay2);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.55s;
+  }
+
+  .hero-desc {
+    max-width: 540px;
+    color: var(--subtext0);
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.65s;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    border: none;
+    font-family: 'Sora', sans-serif;
+  }
+
+  .btn-primary {
+    background: var(--mauve);
+    color: var(--crust);
+  }
+
+  .btn-primary:hover {
+    background: var(--lavender);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(203,166,247,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--subtext1);
+    border: 1px solid var(--surface1);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--mauve);
+    color: var(--mauve);
+    transform: translateY(-2px);
+  }
+
+  /* === FLOATING ORBS === */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .orb-1 {
+    width: 400px; height: 400px;
+    background: rgba(203,166,247,0.06);
+    top: 10%; left: -10%;
+    animation-delay: 0s;
+  }
+
+  .orb-2 {
+    width: 300px; height: 300px;
+    background: rgba(137,180,250,0.05);
+    bottom: 20%; right: -5%;
+    animation-delay: 3s;
+  }
+
+  .orb-3 {
+    width: 200px; height: 200px;
+    background: rgba(148,226,213,0.04);
+    top: 40%; right: 20%;
+    animation-delay: 5s;
+  }
+
+  /* === STATS STRIP === */
+  .stats-strip {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: var(--mantle);
+    border-top: 1px solid var(--surface0);
+    border-bottom: 1px solid var(--surface0);
+    overflow: hidden;
+  }
+
+  .stat-item {
+    flex: 1;
+    max-width: 200px;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-right: 1px solid var(--surface0);
+    position: relative;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--mauve);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--overlay1);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* === SECTION === */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .section-title .hl { color: var(--mauve); }
+
+  /* === APP GRID === */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .app-card {
+    background: var(--mantle);
+    border: 1px solid var(--surface0);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .app-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(203,166,247,0.04), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .app-card:hover {
+    border-color: var(--mauve);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(203,166,247,0.15);
+  }
+
+  .app-card:hover::before { opacity: 1; }
+
+  .app-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .app-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--surface0);
+  }
+
+  .app-icon-placeholder {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--surface0), var(--surface1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.5rem;
+  }
+
+  .app-meta { flex: 1; min-width: 0; }
+
+  .app-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 0.25rem;
+  }
+
+  .app-stars {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--yellow);
+  }
+
+  .app-stars .count {
+    color: var(--overlay1);
+    font-size: 0.72rem;
+  }
+
+  .app-desc {
+    font-size: 0.82rem;
+    color: var(--subtext0);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--surface0);
+  }
+
+  .app-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(148,226,213,0.12);
+    color: var(--teal);
+    border: 1px solid rgba(148,226,213,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  .app-downloads {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--overlay1);
+  }
+
+  /* === ABOUT SECTION === */
+  .about-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-text h2 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text p {
+    color: var(--subtext0);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+
+  .about-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--surface1);
+    color: var(--subtext1);
+    letter-spacing: 0.04em;
+  }
+
+  .about-card {
+    background: var(--mantle);
+    border: 1px solid var(--surface0);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .about-card-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .about-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .about-icon.mauve { background: rgba(203,166,247,0.12); }
+  .about-icon.blue  { background: rgba(137,180,250,0.12); }
+  .about-icon.teal  { background: rgba(148,226,213,0.12); }
+
+  .about-card-row h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .about-card-row p {
+    font-size: 0.82rem;
+    color: var(--subtext0);
+    line-height: 1.6;
+  }
+
+  /* === PRIVACY === */
+  .privacy-section {
+    background: var(--mantle);
+    border-top: 1px solid var(--surface0);
+    border-bottom: 1px solid var(--surface0);
+    padding: 5rem 2rem;
+  }
+
+  .privacy-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .privacy-inner h2 {
+    font-family: 'Amiri', serif;
+    font-size: 2rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .privacy-updated {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--overlay1);
+    margin-bottom: 2.5rem;
+    display: block;
+  }
+
+  .privacy-block {
+    margin-bottom: 2rem;
+  }
+
+  .privacy-block h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--lavender);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .privacy-block h3::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 14px;
+    background: var(--lavender);
+    border-radius: 2px;
+  }
+
+  .privacy-block p, .privacy-block li {
+    font-size: 0.9rem;
+    color: var(--subtext0);
+    line-height: 1.9;
+  }
+
+  .privacy-block ul {
+    padding-left: 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .privacy-block li { margin-bottom: 0.3rem; }
+
+  /* === CONTACT === */
+  .contact-section {
+    text-align: center;
+    padding: 5rem 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-section h2 {
+    font-family: 'Amiri', serif;
+    font-size: 2rem;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .contact-section p {
+    color: var(--subtext0);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    background: var(--surface0);
+    border: 1px solid var(--surface1);
+    border-radius: 999px;
+    color: var(--subtext1);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--mauve);
+    color: var(--mauve);
+    background: rgba(203,166,247,0.06);
+  }
+
+  /* === FOOTER === */
+  footer {
+    background: var(--crust);
+    border-top: 1px solid var(--surface0);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--overlay0);
+    letter-spacing: 0.05em;
+  }
+
+  footer .heart { color: var(--red); }
+
+  /* === DIVIDER === */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--surface1), transparent);
+    margin: 0 auto;
+    max-width: 600px;
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-20px); }
+  }
+
+  /* === SCROLL REVEAL === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .about-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .stats-strip { flex-wrap: wrap; }
+    .stat-item { min-width: 50%; border-right: none; border-bottom: 1px solid var(--surface0); }
+  }
+
+  @media (max-width: 480px) {
+    .apps-grid { grid-template-columns: 1fr; }
+    .stat-item { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mesh-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="../index.html">lhawi<span>.dev</span></a>
+  <ul>
+    <li><a href="../index.html">← Portfolio</a></li>
+    <li><a href="#apps">Apps</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <p class="hero-eyebrow">✦ Islamic Mobile Apps · Indonesia</p>
+  <h1 class="hero-title">L Hawi <span class="accent">Dev</span></h1>
+  <p class="hero-arabic">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+  <p class="hero-desc">
+    Crafting minimalist Islamic apps for daily spiritual practice — dhikr, recitation, and Islamic learning. Developing with purpose, learning continuously.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#apps">Lihat Semua Apps</a>
+    <a class="btn btn-outline" href="https://play.google.com/store/apps/dev?id=6901017947634414916" target="_blank">Google Play ↗</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Applications</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">10K+</div>
+    <div class="stat-label">Downloads</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4.7★</div>
+    <div class="stat-label">Avg Rating</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Free Apps</div>
+  </div>
+</div>
+
+<!-- APPS -->
+<section id="apps">
+  <div class="section-header reveal">
+    <span class="section-tag">Portofolio</span>
+    <h2 class="section-title">Semua <span class="hl">Aplikasi</span></h2>
+  </div>
+
+  <div class="apps-grid">
+
+    <!-- Iris Tasbih Counter -->
+    <a class="app-card reveal" href="https://play.google.com/store/apps/details?id=com.lhawi.iristasbihcounter" target="_blank">
+      <div class="app-card-top">
+        <img class="app-icon" src="https://play-lh.googleusercontent.com/T3IxyWE3mLSDzvYRz3wsEMIVA_bYIF82DJkcaOQpiLnuKP5vAtTnIHVEqqF5twjVmJlL=s64" alt="Iris Tasbih Counter" onerror="this.style.display='none'">
+        <div class="app-meta">
+          <div class="app-name">Iris Tasbih Counter: Zikir App</div>
+          <div class="app-stars">★★★★★ <span>4.7</span> <span class="count">(47 ulasan)</span></div>
+        </div>
+      </div>
+      <div class="app-desc">Digital dhikr app with minimalist design. Manual & auto counter, sholawat, milestone vibration, and quick shortcuts.</div>
+      <div class="app-footer">
+        <span class="app-badge">Dzikir</span>
+        <span class="app-downloads">10K+ downloads</span>
+      </div>
+    </a>
+
+    <!-- Tasbih Minimalis -->
+    <a class="app-card reveal" href="https://play.google.com/store/apps/details?id=com.lhawi.minimalistasbih" target="_blank">
+      <div class="app-card-top">
+        <div class="app-icon-placeholder">📿</div>
+        <div class="app-meta">
+          <div class="app-name">Tasbih Minimalis</div>
+          <div class="app-stars">☆ <span class="count">Baru</span></div>
+        </div>
+      </div>
+      <div class="app-desc">Aplikasi tasbih digital dengan tampilan yang bersih dan minimalis untuk menemani ibadah harian.</div>
+      <div class="app-footer">
+        <span class="app-badge">Dzikir</span>
+      </div>
+    </a>
+
+    <!-- Sholawat Basyairul Khairat -->
+    <a class="app-card reveal" href="https://play.google.com/store/apps/details?id=com.lukmanhawi.sholawatbasyairulkhairat" target="_blank">
+      <div class="app-card-top">
+        <div class="app-icon-placeholder">🌙</div>
+        <div class="app-meta">
+          <div class="app-name">Sholawat Basyairul Khairat</div>
+          <div class="app-stars">★★★★★ <span>4.9</span></div>
+        </div>
+      </div>
+      <div class="app-desc">Aplikasi sholawat Basyairul Khairat lengkap dengan teks Arab, terjemahan, dan panduan bacaan.</div>
+      <div class="app-footer">
+        <span class="app-badge">Sholawat</span>
+      </div>
+    </a>
+
+    <!-- Al-Hikam Makna Jawa 1 -->
+    <a class="app-card reveal" href="https://play.google.com/store/apps/details?id=com.lukmanhawi.hikammaknajawa1" target="_blank">
+      <div class="app-card-top">
+        <div class="app-icon-placeholder">📖</div>
+        <div class="app-meta">
+          <div class="app-name">Al-Hikam Makna Jawa 1</div>
+          <div class="app-stars">★★★★★ <span>4.7</span></div>
+        </div>
+      </div>
+      <div class="app-desc">Kitab Al-Hikam karya Ibnu Athaillah lengkap dengan makna gandul (pegon Jawa) — Juz pertama.</div>
+      <div class="app-footer">
+        <span class="app-badge">Kitab</span>
+      </div>
+    </a>
+
+    <!-- Al-Hikam Makna Jawa 2 -->
+    <a class="app-card reveal" href="https://play.google.com/store/apps/details?id=com.lukmanhawi.hikammaknajawa2" target="_blank">
+      <div class="app-card-top">
+        <div class="app-icon-placeholder">📖</div>
+        <div class="app-meta">
+          <div class="app-name">Al-Hikam Makna Jawa 2</div>
+          <div class="app-stars">★★★★★ <span>4.9</span></div>
+        </div>
+      </div>
+      <div class="app-desc">Kitab Al-Hikam karya Ibnu Athaillah lengkap dengan makna gandul (pegon Jawa) — Juz kedua.</div>
+      <div class="app-footer">
+        <span class="app-badge">Kitab</span>
+      </div>
+    </a>
+
+    <!-- Taha Al Junayd Murattal Quran -->
+    <a class="app-card reveal" href="https://play.google.com/store/apps/details?id=com.lhawi.tahaaljunaydmurattalquran" target="_blank">
+      <div class="app-card-top">
+        <div class="app-icon-placeholder">🎵</div>
+        <div class="app-meta">
+          <div class="app-name">Taha Al Junayd Murattal Quran</div>
+          <div class="app-stars">★★★★☆ <span>4.4</span></div>
+        </div>
+      </div>
+      <div class="app-desc">Murattal Al-Quran oleh qori Taha Al Junayd dengan suara merdu berkualitas tinggi untuk offline listening.</div>
+      <div class="app-footer">
+        <span class="app-badge">Murattal</span>
+      </div>
+    </a>
+
+    <!-- Wirdul Kabir -->
+    <a class="app-card reveal" href="https://play.google.com/store/apps/details?id=com.lukmanhawi.wirdulkabir" target="_blank">
+      <div class="app-card-top">
+        <div class="app-icon-placeholder">📜</div>
+        <div class="app-meta">
+          <div class="app-name">Wirdul Kabir</div>
+          <div class="app-stars">★★★★★ <span>4.7</span></div>
+        </div>
+      </div>
+      <div class="app-desc">Aplikasi Wirdul Kabir — hizib dan wirid pilihan yang dibaca oleh para ulama dan santri setiap hari.</div>
+      <div class="app-footer">
+        <span class="app-badge">Wirid</span>
+      </div>
+    </a>
+
+    <!-- Mawlid Mp3 Offline -->
+    <a class="app-card reveal" href="https://play.google.com/store/apps/details?id=com.ilookwallpaper.maulidmp3offline" target="_blank">
+      <div class="app-card-top">
+        <div class="app-icon-placeholder">🎶</div>
+        <div class="app-meta">
+          <div class="app-name">Mawlid Mp3 Offline</div>
+          <div class="app-stars">★★★★★ <span>4.7</span></div>
+        </div>
+      </div>
+      <div class="app-desc">Koleksi audio maulid Nabi lengkap yang bisa didengarkan secara offline kapan saja dan di mana saja.</div>
+      <div class="app-footer">
+        <span class="app-badge">Maulid</span>
+      </div>
+    </a>
+
+    <!-- Hikam-Buya Yahya Mp3 Offline 1 -->
+    <a class="app-card reveal" href="https://play.google.com/store/apps/details?id=com.ilookwallpaper.alhikambuyayahyaoffline1" target="_blank">
+      <div class="app-card-top">
+        <div class="app-icon-placeholder">🎧</div>
+        <div class="app-meta">
+          <div class="app-name">Hikam-Buya Yahya Mp3 Offline 1</div>
+          <div class="app-stars">★★★★☆ <span>4.5</span></div>
+        </div>
+      </div>
+      <div class="app-desc">Kajian Al-Hikam oleh Buya Yahya dalam format audio MP3 offline — seri pertama.</div>
+      <div class="app-footer">
+        <span class="app-badge">Kajian</span>
+      </div>
+    </a>
+
+    <!-- Hikam-Buya Yahya Mp3 Offline 2 -->
+    <a class="app-card reveal" href="https://play.google.com/store/apps/details?id=com.ilookwallpaper.alhikambuyayahyaoffline2" target="_blank">
+      <div class="app-card-top">
+        <div class="app-icon-placeholder">🎧</div>
+        <div class="app-meta">
+          <div class="app-name">Hikam-Buya Yahya Mp3 Offline 2</div>
+          <div class="app-stars">★★★★★ <span>4.9</span></div>
+        </div>
+      </div>
+      <div class="app-desc">Kajian Al-Hikam oleh Buya Yahya dalam format audio MP3 offline — seri kedua, lebih lengkap.</div>
+      <div class="app-footer">
+        <span class="app-badge">Kajian</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about" style="padding: 6rem 2rem;">
+  <div class="about-wrap">
+    <div class="about-text reveal">
+      <h2>Tentang <br>L Hawi Dev</h2>
+      <p>
+        L Hawi Dev adalah akun pengembang independen yang berfokus pada aplikasi islami berbasis Android. Setiap app dibuat dengan mempertimbangkan kemudahan penggunaan, desain yang bersih, dan manfaat spiritual nyata bagi pengguna sehari-hari.
+      </p>
+      <p>
+        Terinspirasi oleh nilai-nilai pesantren dan tradisi keilmuan Islam Nusantara, setiap produk berusaha menjadi jembatan antara teknologi modern dan praktik ibadah yang telah hidup berabad-abad.
+      </p>
+      <div class="about-pills">
+        <span class="pill">Android Development</span>
+        <span class="pill">Islamic Apps</span>
+        <span class="pill">Minimalist Design</span>
+        <span class="pill">Java / Kotlin</span>
+        <span class="pill">Indonesia</span>
+      </div>
+    </div>
+
+    <div class="about-card reveal">
+      <div class="about-card-row">
+        <div class="about-icon mauve">🤲</div>
+        <div>
+          <h4>Niat & Tujuan</h4>
+          <p>Membangun tools digital yang memudahkan ibadah dan pembelajaran Islam, bukan menggantikan makna di baliknya.</p>
+        </div>
+      </div>
+      <div class="about-card-row">
+        <div class="about-icon blue">🛡️</div>
+        <div>
+          <h4>Data & Privasi</h4>
+          <p>Tidak ada data pengguna yang dikumpulkan atau dijual. Semua app bekerja sepenuhnya secara lokal di perangkat.</p>
+        </div>
+      </div>
+      <div class="about-card-row">
+        <div class="about-icon teal">🔄</div>
+        <div>
+          <h4>Pembaruan Rutin</h4>
+          <p>Setiap app diperbarui secara berkala berdasarkan masukan pengguna dan peningkatan kualitas yang berkelanjutan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRIVACY POLICY -->
+<div class="privacy-section" id="privacy">
+  <div class="privacy-inner">
+    <div class="section-header reveal" style="text-align:left; margin-bottom:2rem;">
+      <span class="section-tag">Legal</span>
+      <h2 style="font-family:'Amiri',serif; font-size:2rem; color:var(--text);">Privacy Policy</h2>
+      <span class="privacy-updated">Terakhir diperbarui: 1 Juni 2026</span>
+    </div>
+
+    <div class="privacy-block reveal">
+      <h3>Pendahuluan</h3>
+      <p>L Hawi Dev ("kami", "pengembang") berkomitmen menjaga privasi pengguna seluruh aplikasi yang kami kembangkan dan publikasikan di Google Play Store. Kebijakan Privasi ini menjelaskan praktik pengumpulan, penggunaan, dan perlindungan data pada semua aplikasi kami.</p>
+    </div>
+
+    <div class="privacy-block reveal">
+      <h3>Data yang Dikumpulkan</h3>
+      <p>Seluruh aplikasi L Hawi Dev <strong style="color:var(--green)">tidak mengumpulkan, menyimpan, atau mengirimkan data pribadi pengguna</strong> ke server eksternal manapun. Secara spesifik, kami tidak mengumpulkan:</p>
+      <ul>
+        <li>Nama, alamat email, atau informasi identitas</li>
+        <li>Nomor telepon atau data kontak</li>
+        <li>Lokasi (GPS atau jaringan)</li>
+        <li>Riwayat penggunaan atau perilaku dalam app</li>
+        <li>Data perangkat yang dapat mengidentifikasi pengguna</li>
+      </ul>
+    </div>
+
+    <div class="privacy-block reveal">
+      <h3>Data Lokal di Perangkat</h3>
+      <p>Beberapa aplikasi menyimpan preferensi atau pengaturan secara lokal di perangkat pengguna (misalnya target hitungan tasbih, tema tampilan). Data ini:</p>
+      <ul>
+        <li>Hanya tersimpan di perangkat pengguna sendiri</li>
+        <li>Tidak pernah dikirim ke server kami atau pihak ketiga</li>
+        <li>Dapat dihapus kapan saja dengan menghapus data aplikasi</li>
+      </ul>
+    </div>
+
+    <div class="privacy-block reveal">
+      <h3>Pihak Ketiga</h3>
+      <p>Aplikasi kami dapat menggunakan layanan dari Google (Google Play Services). Penggunaan layanan ini tunduk pada Kebijakan Privasi Google. Kami tidak mengintegrasikan layanan iklan, analitik pihak ketiga, atau pelacak eksternal apapun.</p>
+    </div>
+
+    <div class="privacy-block reveal">
+      <h3>Izin Aplikasi</h3>
+      <p>Izin yang diminta oleh aplikasi kami (jika ada) hanya digunakan untuk fungsi utama aplikasi, seperti:</p>
+      <ul>
+        <li><strong style="color:var(--subtext1)">VIBRATE</strong> — untuk fitur getaran milestone pada aplikasi tasbih</li>
+        <li><strong style="color:var(--subtext1)">INTERNET</strong> — jika diperlukan untuk pembaruan konten (opsional)</li>
+        <li><strong style="color:var(--subtext1)">WAKE_LOCK</strong> — agar layar tetap aktif selama sesi dzikir</li>
+      </ul>
+    </div>
+
+    <div class="privacy-block reveal">
+      <h3>Anak-anak</h3>
+      <p>Seluruh aplikasi kami aman untuk semua kalangan usia. Kami tidak secara sengaja mengumpulkan data dari anak-anak di bawah 13 tahun. Semua app telah dinilai "Rated for 3+" oleh Google Play.</p>
+    </div>
+
+    <div class="privacy-block reveal">
+      <h3>Perubahan Kebijakan</h3>
+      <p>Kami dapat memperbarui kebijakan privasi ini dari waktu ke waktu. Perubahan akan diinformasikan melalui pembaruan aplikasi atau halaman ini. Penggunaan aplikasi yang berkelanjutan setelah perubahan dianggap sebagai penerimaan kebijakan yang diperbarui.</p>
+    </div>
+
+    <div class="privacy-block reveal">
+      <h3>Hubungi Kami</h3>
+      <p>Jika Anda memiliki pertanyaan tentang kebijakan privasi ini, silakan hubungi kami di: <a href="mailto:ilookart@gmail.com" style="color:var(--mauve); text-decoration:none;">ilookart@gmail.com</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="reveal">
+    <span class="section-tag" style="display:block; margin-bottom:0.75rem;">Hubungi</span>
+    <h2>Get in Touch</h2>
+    <p>Punya masukan, laporan bug, atau ide kolaborasi? Jangan ragu untuk menghubungi kami.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:ilookart@gmail.com">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        ilookart@gmail.com
+      </a>
+      <a class="contact-link" href="https://play.google.com/store/apps/dev?id=6901017947634414916" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.83 1-.83 1.5-.45l15 8.5c.5.28.5 1.12 0 1.4l-15 8.5c-.5.38-1.5.38-1.5-.45z"/></svg>
+        Google Play
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 L Hawi Dev · Crafted with <span class="heart">♥</span> in Indonesia · All apps are free to use</p>
+  <p style="margin-top:0.5rem;">
+    <a href="../index.html" style="color:var(--overlay1); text-decoration:none; letter-spacing:0.05em; transition:color 0.2s;" onmouseover="this.style.color='var(--mauve)'" onmouseout="this.style.color='var(--overlay1)'">← Kembali ke Portfolio</a>
+    &nbsp;·&nbsp;
+    <a href="../privacy/index.html" style="color:var(--overlay1); text-decoration:none; letter-spacing:0.05em; transition:color 0.2s;" onmouseover="this.style.color='var(--mauve)'" onmouseout="this.style.color='var(--overlay1)'">Privacy Policy</a>
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
