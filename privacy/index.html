@@ -15,32 +15,32 @@
 <meta property="og:description" content="Kebijakan privasi untuk semua aplikasi L Hawi Dev di Google Play Store.">
 <meta property="og:image" content="https://lhawi.github.io/og-image.png">
 <meta property="og:url" content="https://lhawi.github.io/privacy">
-<meta name="theme-color" content="#cba6f7">
+<meta name="theme-color" content="#ffc72c">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Mono:wght@300;400;500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --base:     #1e1e2e;
-  --mantle:   #181825;
-  --crust:    #11111b;
-  --surface0: #313244;
-  --surface1: #45475a;
-  --surface2: #585b70;
-  --overlay0: #6c7086;
-  --overlay1: #7f849c;
-  --overlay2: #9399b2;
-  --subtext0: #a6adc8;
-  --subtext1: #bac2de;
-  --text:     #cdd6f4;
-  --lavender: #b4befe;
-  --blue:     #89b4fa;
-  --teal:     #94e2d5;
-  --green:    #a6e3a1;
-  --yellow:   #f9e2af;
-  --mauve:    #cba6f7;
-  --red:      #f38ba8;
+  --base:     #ffffff;
+  --mantle:   #faf7ec;
+  --crust:    #1b1a17;
+  --surface0: #e4e0d3;
+  --surface1: #cfc9b8;
+  --surface2: #b5ae9b;
+  --overlay0: #6b6659;
+  --overlay1: #5f5b50;
+  --overlay2: #5f5b50;
+  --subtext0: #45423a;
+  --subtext1: #1b1a17;
+  --text:     #1b1a17;
+  --lavender: #b4231a;
+  --blue:     #b4231a;
+  --teal:     #b4231a;
+  --green:    #2c6b2f;
+  --yellow:   #7a5600;
+  --mauve:    #b4231a;
+  --red:      #b4231a;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,7 +49,7 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--base);
   color: var(--text);
-  font-family: 'Sora', sans-serif;
+  font-family: 'Familjen Grotesk', sans-serif;
   line-height: 1.7;
   overflow-x: hidden;
 }
@@ -59,8 +59,8 @@ body::before {
   content: '';
   position: fixed; inset: 0; z-index: -1;
   background:
-    radial-gradient(ellipse 60% 50% at 15% 10%, rgba(203,166,247,0.06) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 40% at 85% 85%, rgba(137,180,250,0.05) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 15% 10%, transparent 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 85% 85%, transparent 0%, transparent 65%),
     var(--base);
   pointer-events: none;
 }
@@ -70,14 +70,14 @@ nav {
   position: sticky; top: 0; z-index: 100;
   display: flex; justify-content: space-between; align-items: center;
   padding: 1rem 2rem;
-  background: rgba(24,24,37,0.85);
+  background: #ffc72c;
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--surface0);
 }
 
 .nav-home {
   display: flex; align-items: center; gap: 0.6rem;
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.8rem;
   color: var(--overlay1);
   text-decoration: none;
@@ -88,7 +88,7 @@ nav {
 .nav-home svg { opacity: 0.6; }
 
 .nav-title {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -101,7 +101,7 @@ nav {
   gap: 0.4rem;
 }
 .lang-btn {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   padding: 0.3rem 0.65rem;
@@ -113,9 +113,9 @@ nav {
   transition: all 0.2s;
 }
 .lang-btn.active {
-  background: var(--mauve);
-  color: var(--crust);
-  border-color: var(--mauve);
+  background: var(--crust);
+  color: #fff;
+  border-color: var(--crust);
   font-weight: 500;
 }
 .lang-btn:not(.active):hover {
@@ -134,20 +134,20 @@ nav {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.65rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--teal);
-  background: rgba(148,226,213,0.08);
-  border: 1px solid rgba(148,226,213,0.2);
+  background: rgba(180,35,26,0.08);
+  border: 1px solid rgba(180,35,26,0.2);
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
   margin-bottom: 1.5rem;
 }
 
 .hero h1 {
-  font-family: 'Amiri', serif;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: clamp(2rem, 5vw, 3.2rem);
   color: var(--text);
   margin-bottom: 0.75rem;
@@ -166,7 +166,7 @@ nav {
 }
 
 .meta-item {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.7rem;
   color: var(--overlay1);
   letter-spacing: 0.08em;
@@ -193,7 +193,7 @@ nav {
 }
 
 .toc-title {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.65rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -221,7 +221,7 @@ nav {
 .toc-list a:hover { color: var(--mauve); }
 
 .toc-num {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.62rem;
   color: var(--mauve);
   opacity: 0.7;
@@ -241,7 +241,7 @@ nav {
 }
 
 .section-num-label {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.6rem;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -251,7 +251,7 @@ nav {
 }
 
 .policy-section h2 {
-  font-family: 'Amiri', serif;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 1.5rem;
   color: var(--text);
   margin-bottom: 1.25rem;
@@ -280,7 +280,7 @@ nav {
 }
 
 .lang-flag {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.6rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -364,7 +364,7 @@ nav {
 }
 
 .perm-table th {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.62rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -386,7 +386,7 @@ nav {
 .perm-table tr:last-child td { border-bottom: none; }
 
 .perm-table td:first-child {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.75rem;
   color: var(--lavender);
   letter-spacing: 0.05em;
@@ -404,8 +404,8 @@ nav {
   align-items: flex-start;
   gap: 1rem;
   padding: 1.25rem 1.5rem;
-  background: rgba(166,227,161,0.06);
-  border: 1px solid rgba(166,227,161,0.15);
+  background: rgba(44,107,47,0.06);
+  border: 1px solid rgba(44,107,47,0.15);
   border-radius: 8px;
   margin-bottom: 1rem;
 }
@@ -448,7 +448,7 @@ nav {
   color: var(--crust);
   border-radius: 6px;
   font-size: 0.82rem;
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-weight: 500;
   text-decoration: none;
   letter-spacing: 0.04em;
@@ -487,7 +487,7 @@ footer {
 }
 
 .footer-left a {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.75rem;
   color: var(--overlay1);
   text-decoration: none;
@@ -497,7 +497,7 @@ footer {
 .footer-left a em { color: var(--mauve); font-style: normal; }
 
 .footer-right {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Familjen Grotesk', sans-serif;
   font-size: 0.65rem;
   color: var(--overlay0);
   letter-spacing: 0.08em;
